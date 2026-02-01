@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be Mine?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px 30px;
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 350px;
+      width: 90%;
+      animation: pop 0.8s ease;
+      z-index: 10;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      color: #e63946;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      position: absolute;
+      transition: 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #e63946;
+      color: white;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    #yesBtn:hover {
+      background: #ff4d6d;
+      transform: translateX(-50%) scale(1.1);
+    }
+
+    #noBtn {
+      background: #adb5bd;
+      color: white;
+      left: 50%;
+      top: 60px;
+      transform: translateX(-50%);
+    }
+
+    .floating {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart {
+      color: red;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: red;
+      animation: explode 1.5s ease-out forwards;
+    }
+
+    @keyframes explode {
+      from {
+        transform: translate(0,0) rotate(0);
+        opacity: 1;
+      }
+      to {
+        transform: translate(var(--x), var(--y)) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card">
+    <h1>Will you be mine? 💖</h1>
+    <p>I have something special to ask you…</p>
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="yesClicked()">Yes 💕</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+
+    function moveNoButton() {
+      noBtn.style.left = Math.random() * 70 + "%";
+      noBtn.style.top = Math.random() * 70 + "%";
+    }
+
+    function yesClicked() {
+      explodeHearts();
+      explodeConfetti();
+
+      document.getElementById("card").innerHTML = `
+        <h1>Yayyyy!!! 🥰💞</h1>
+        <p>You just made my heart fly 💘</p>
+        <p>This is our beginning ✨</p>
+      `;
+    }
+
+    function explodeHearts() {
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.className = "floating heart";
+        heart.innerHTML = "❤";
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        document.body.appendChild(heart);
+
+        heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+        heart.style.transform = `translate(${Math.random()*300-150}px, ${Math.random()*-300}px)`;
+
+        setTimeout(() => heart.remove(), 4000);
+      }
+    }
+
+    function explodeConfetti() {
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = "50%";
+        confetti.style.top = "50%";
+        confetti.style.background = `hsl(${Math.random()*360}, 100%, 60%)`;
+        confetti.style.setProperty("--x", Math.random()*400-200 + "px");
+        confetti.style.setProperty("--y", Math.random()*400-200 + "px");
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 1500);
+      }
+    }
+  </script>
+
+</body>
+</html>
